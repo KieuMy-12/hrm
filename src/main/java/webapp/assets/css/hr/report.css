@@ -1,0 +1,155 @@
+/* ===================================================
+   HRM REPORT – CONTENT CSS (FULL, CHUẨN, KHÔNG ĐÈ SIDEBAR)
+   Sidebar width: 260px (FIXED)
+   =================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+    margin-left: 260px;                       /* Né sidebar */
+    width: calc(100% - 260px);                /* FIX tràn layout */
+    min-height: 100vh;
+    padding: 30px 40px;
+    background-color: #f5f7fb;
+    overflow-x: hidden;
+    transition: all 0.3s ease;
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* ================= CARD CHUNG ================= */
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* ================= STATISTICS ================= */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, #4e73df, #224abe);
+    color: #fff;
+    padding: 28px 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-box h3 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.stat-box p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* ================= TABLE ================= */
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.card th,
+.card td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 14px;
+}
+
+.card th {
+    background: #2c3e50;
+    color: #fff;
+}
+
+.card tbody tr:hover {
+    background-color: #f1f4ff;
+}
+
+/* ================= CHART ================= */
+.chart-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.chart-container {
+    background: #fff;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+/* ================= EXPORT BUTTON ================= */
+.export-btns {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.export-btns a {
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: #4e73df;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.export-btns a.pdf {
+    background: #e74a3b;
+}
+
+.export-btns a:hover {
+    opacity: 0.9;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet & Mobile */
+@media (max-width: 992px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+/* Mobile nhỏ */
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-row {
+        grid-template-columns: 1fr;
+    }
+
+    .export-btns {
+        flex-direction: column;
+    }
+}

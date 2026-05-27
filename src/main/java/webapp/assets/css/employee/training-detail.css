@@ -1,0 +1,189 @@
+/* ========== NÚT QUAY LẠI ========== */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eef2f5;
+    color: #2c7da0;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    background: #e2e8f0;
+    transform: translateX(-4px);
+}
+
+/* ========== PAGE TITLE ========== */
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e4663;
+    margin-bottom: 24px;
+    border-left: 6px solid #3498db;
+    padding-left: 20px;
+}
+
+/* ========== COURSE INFO ========== */
+.course-info {
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    border: 1px solid #e2e8f0;
+}
+
+.course-info p {
+    margin: 12px 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #2c3e4e;
+}
+
+.course-info strong {
+    color: #1e4663;
+    min-width: 120px;
+    display: inline-block;
+}
+
+/* ========== MATERIALS SECTION ========== */
+h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #1e4663;
+    margin: 28px 0 20px 0;
+    padding-left: 12px;
+    border-left: 4px solid #3498db;
+}
+
+/* Danh sách tài liệu dạng grid */
+.material-card {
+    background: white;
+    border: 1px solid #eef2f5;
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.material-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    border-color: #cbd5e1;
+}
+
+.material-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1e4663;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Các loại tài liệu */
+.material-link {
+    margin-top: 12px;
+}
+
+.btn-download {
+    background: #2c7da0;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    transition: all 0.2s;
+}
+
+.btn-download:hover {
+    background: #1f5e7a;
+    transform: translateY(-2px);
+}
+
+/* Hình ảnh trong tài liệu */
+.material-link img {
+    max-width: 100%;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    max-height: 300px;
+    object-fit: cover;
+}
+
+/* Video trong tài liệu */
+.material-link video {
+    max-width: 100%;
+    border-radius: 16px;
+    outline: none;
+    background: #000;
+}
+
+/* Link ngoài */
+.material-link a[target="_blank"] {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed #3498db;
+    padding-bottom: 2px;
+}
+
+.material-link a[target="_blank"]:hover {
+    color: #1f5e7a;
+    border-bottom-style: solid;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .btn-back {
+        margin-bottom: 18px;
+    }
+    .page-title {
+        font-size: 1.6rem;
+    }
+    .course-info {
+        padding: 18px 20px;
+    }
+    .course-info p {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .course-info strong {
+        min-width: auto;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+    .material-card {
+        padding: 16px;
+    }
+    .material-name {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-back {
+        padding: 6px 16px;
+        font-size: 0.8rem;
+    }
+    .course-info {
+        padding: 14px 16px;
+    }
+    .material-card {
+        padding: 14px;
+    }
+    .btn-download {
+        padding: 6px 16px;
+        font-size: 0.75rem;
+    }
+}

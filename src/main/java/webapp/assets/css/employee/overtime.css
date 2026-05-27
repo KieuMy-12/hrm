@@ -1,0 +1,382 @@
+/* ========== PAGE TITLE ========== */
+.page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1e4663;
+    margin-bottom: 28px;
+    border-left: 6px solid #e67e22;
+    padding-left: 20px;
+}
+
+/* ========== ALERT ========== */
+.alert {
+    padding: 14px 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    font-weight: 500;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.alert-success {
+    background: #e8f7ef;
+    border-left: 5px solid #2ecc71;
+    color: #1e6f3f;
+}
+
+.alert-error {
+    background: #fee9e6;
+    border-left: 5px solid #e74c3c;
+    color: #c0392b;
+}
+
+/* ========== CARDS CHUNG ========== */
+.form-card,
+.list-card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+.card-header {
+    background: #fef9f0;
+    padding: 18px 28px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #c0392b;
+    border-bottom: 1px solid #ffe6c7;
+    letter-spacing: -0.2px;
+}
+
+/* ========== FORM TẠO ĐƠN ========== */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e4e;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e67e22;
+    box-shadow: 0 0 0 3px rgba(230,126,34,0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.btn-submit {
+    background: #e67e22;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.btn-submit:hover {
+    background: #d35400;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* ========== FILTER BAR ========== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eef2f5;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 140px;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5a6e7c;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    background: white;
+    font-size: 0.9rem;
+}
+
+.btn-filter {
+    background: #e2e8f0;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: #1e4663;
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 40px;
+    margin-bottom: 0;
+}
+
+.btn-filter:hover {
+    background: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+/* ========== DATA TABLE ========== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 14px 12px;
+    background: #fef5e8;
+    color: #c0392b;
+    font-weight: 600;
+    border-bottom: 2px solid #ffe0b5;
+}
+
+.data-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+    color: #1e2a3a;
+}
+
+.data-table tbody tr:hover {
+    background-color: #fefaf5;
+}
+
+.text-center {
+    text-align: center;
+    padding: 30px !important;
+    color: #7f8c8d;
+}
+
+/* ========== TRẠNG THÁI (STATUS BADGES) ========== */
+.status-pending {
+    background: #fef3c7;
+    color: #b45309;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-approved {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* ========== NÚT HỦY ========== */
+.btn-cancel {
+    background: none;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-cancel:hover {
+    background: #e74c3c;
+    color: white;
+    transform: scale(1.02);
+}
+
+/* ========== PAGINATION ========== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    padding: 6px 12px;
+    border-radius: 40px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    color: #e67e22;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.pagination a:hover {
+    background: #fef5e8;
+    border-color: #e67e22;
+}
+
+.pagination a.active {
+    background: #e67e22;
+    color: white;
+    border-color: #e67e22;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .card-body {
+        padding: 24px;
+    }
+    .filter-bar {
+        gap: 15px;
+    }
+    .filter-group {
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    .card-header {
+        padding: 14px 20px;
+        font-size: 1.1rem;
+    }
+    .card-body {
+        padding: 20px;
+    }
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .filter-group {
+        width: 100%;
+    }
+    .btn-filter {
+        width: fit-content;
+        margin-top: 6px;
+    }
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .data-table thead th,
+    .data-table tbody td {
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-card,
+    .list-card {
+        border-radius: 24px;
+    }
+    .card-body {
+        padding: 16px;
+    }
+    .btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    .pagination a {
+        min-width: 32px;
+        padding: 4px 8px;
+        font-size: 0.8rem;
+    }
+}
+/* ========== DROPDOWN FORM ========== */
+.toggle-form {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-form .arrow {
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+}
+
+.form-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.3s ease;
+    padding: 0 28px;
+}
+
+.form-body.show {
+    max-height: 600px; /* đủ cao để chứa form */
+    padding: 28px;
+    transition: max-height 0.5s ease-in, padding 0.3s ease;
+}
+
+/* Đảm bảo card-body mặc định nếu không dùng dropdown thì vẫn giữ style cũ */
+.form-card .card-body {
+    transition: all 0.3s;
+}

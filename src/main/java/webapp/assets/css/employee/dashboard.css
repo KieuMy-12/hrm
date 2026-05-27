@@ -1,0 +1,198 @@
+/* ========== WELCOME CARD ========== */
+.welcome-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f9fbfd 100%);
+    border-radius: 28px;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 32px;
+    border: 1px solid rgba(44, 125, 160, 0.2);
+}
+
+.welcome-card h2 {
+    font-size: 1.8rem;
+    color: #1e4663;
+    margin-bottom: 8px;
+}
+
+.welcome-card p {
+    color: #5a6e7c;
+    font-size: 1rem;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    background-color: #2c7da0;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    text-transform: uppercase;
+}
+
+/* ========== STATS GRID ========== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 24px;
+    padding: 20px 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 5px solid;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+.stat-card .title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    color: #6c7e8c;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1e2a3a;
+}
+
+.stat-card small {
+    font-size: 0.75rem;
+    color: #7f8c8d;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+/* Màu sắc riêng cho từng loại thẻ */
+.card-leave {
+    border-top-color: #f39c12;
+}
+.card-ot {
+    border-top-color: #e67e22;
+}
+.card-training {
+    border-top-color: #3498db;
+}
+.card-salary {
+    border-top-color: #2ecc71;
+}
+
+/* ========== SECTION TITLE ========== */
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #1e4663;
+    border-left: 5px solid #2c7da0;
+    padding-left: 16px;
+}
+
+/* ========== ACTIVITY LIST ========== */
+.activity-list {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid #eef2f5;
+    transition: background 0.2s;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item:hover {
+    background-color: #fafcfd;
+}
+
+.activity-item span {
+    font-size: 1rem;
+    color: #2c3e4e;
+    font-weight: 500;
+}
+
+.activity-item a {
+    color: #2c7da0;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+
+.activity-item a:hover {
+    background-color: #e9f4f9;
+    color: #1a5a78;
+    text-decoration: underline;
+}
+
+/* ========== RESPONSIVE CHO NỘI DUNG ========== */
+@media (max-width: 1100px) {
+    .stats-grid {
+        gap: 18px;
+    }
+    .stat-card h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .welcome-card h2 {
+        font-size: 1.4rem;
+    }
+    .avatar {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+        padding: 20px;
+    }
+    .activity-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .section-title {
+        font-size: 1.3rem;
+    }
+}

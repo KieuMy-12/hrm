@@ -1,0 +1,208 @@
+/* ========== HEADINGS ========== */
+h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1e4663;
+    margin-bottom: 28px;
+    border-left: 6px solid #e67e22;
+    padding-left: 20px;
+}
+
+h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c1a3a;
+    margin: 28px 0 16px 0;
+    border-bottom: 2px solid #f9e0c0;
+    padding-bottom: 8px;
+}
+
+/* ========== SEARCH BOX ========== */
+.search-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: white;
+    border-radius: 24px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.search-box form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    min-width: 200px;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #e67e22;
+    box-shadow: 0 0 0 2px rgba(230,126,34,0.2);
+}
+
+.search-box button {
+    background: #e67e22;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.search-box button:hover {
+    background: #d35400;
+    transform: translateY(-2px);
+}
+
+/* ========== ADD/UPDATE FORM ========== */
+.user-form {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+}
+
+.user-form input,
+.user-form select {
+    flex: 1;
+    min-width: 160px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 30px;
+    font-size: 0.9rem;
+}
+
+.user-form input:focus,
+.user-form select:focus {
+    outline: none;
+    border-color: #e67e22;
+    box-shadow: 0 0 0 2px rgba(230,126,34,0.2);
+}
+
+.user-form button {
+    background: #e67e22;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.user-form button:hover {
+    background: #d35400;
+    transform: translateY(-2px);
+}
+
+/* ========== USER TABLE ========== */
+table {
+    width: 100%;
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+thead th {
+    text-align: left;
+    padding: 16px 14px;
+    background: #fdf2e6;
+    color: #7e3a0e;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-bottom: 2px solid #f9e0c0;
+}
+
+tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #edf2f7;
+    color: #1e2a3a;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #fef8f0;
+}
+
+/* Action links */
+tbody td a {
+    color: #e67e22;
+    text-decoration: none;
+    font-weight: 500;
+    margin-right: 8px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #fef3e9;
+    transition: all 0.2s;
+}
+
+tbody td a:hover {
+    background: #f9e0c0;
+    color: #d35400;
+}
+
+.delete-btn {
+    color: #e74c3c !important;
+    background: #fee9e6 !important;
+}
+
+.delete-btn:hover {
+    background: #f8d7da !important;
+    color: #c0392b !important;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .search-box {
+        flex-direction: column;
+    }
+    .search-box form {
+        width: 100%;
+    }
+    .search-box input {
+        flex: 1;
+    }
+    .user-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .user-form input,
+    .user-form select,
+    .user-form button {
+        width: 100%;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+    h2 {
+        font-size: 1.2rem;
+    }
+}

@@ -1,0 +1,255 @@
+/* ========== PAGE TITLE ========== */
+.page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1e4663;
+    margin-bottom: 28px;
+    border-left: 6px solid #2ecc71;
+    padding-left: 20px;
+}
+
+/* ========== FILTER CARD ========== */
+.filter-card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+.filter-card .card-header {
+    background: #f0fdf4;
+    padding: 18px 28px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e7b48;
+    border-bottom: 1px solid #dcfce7;
+    letter-spacing: -0.2px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 140px;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5a6e7c;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.filter-group select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    background: white;
+    font-size: 0.9rem;
+}
+
+.btn-filter {
+    background: #2ecc71;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 40px;
+}
+
+.btn-filter:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(46,204,113,0.3);
+}
+
+.btn-reset {
+    background: #e2e8f0;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: #1e4663;
+    transition: all 0.2s;
+    height: 40px;
+    display: inline-block;
+    text-align: center;
+    line-height: 36px !important;
+    text-decoration: none !important;
+}
+
+.btn-reset:hover {
+    background: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+/* ========== LIST CARD ========== */
+.list-card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.list-card .card-header {
+    background: #f8fafc;
+    padding: 18px 28px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e4663;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.card-body {
+    padding: 28px;
+}
+
+/* ========== NO DATA ========== */
+.no-data {
+    text-align: center;
+    padding: 48px 20px;
+    color: #7f8c8d;
+    font-size: 1rem;
+    background: #fefefe;
+    border-radius: 20px;
+}
+
+/* ========== DATA TABLE ========== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 14px 12px;
+    background: #f1f5f9;
+    color: #1e4663;
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.data-table thead th.text-right,
+.data-table tbody td.text-right {
+    text-align: right;
+}
+
+.data-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+    color: #1e2a3a;
+}
+
+.data-table tbody tr:hover {
+    background-color: #fafcfd;
+}
+
+.data-table tbody td strong {
+    color: #2c7da0;
+    font-size: 1rem;
+}
+
+/* ========== STATUS COLORS ========== */
+.status-draft {
+    color: #f39c12;
+    font-weight: 600;
+    background: #fef9e6;
+    padding: 4px 12px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 0.75rem;
+}
+
+.status-approved {
+    color: #27ae60;
+    font-weight: 600;
+    background: #e8f8f0;
+    padding: 4px 12px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 0.75rem;
+}
+
+.status-paid {
+    color: #2980b9;
+    font-weight: 600;
+    background: #eaf7ff;
+    padding: 4px 12px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 0.75rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .card-body {
+        padding: 24px;
+    }
+    .filter-group {
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    .filter-card .card-header,
+    .list-card .card-header {
+        padding: 14px 20px;
+        font-size: 1.1rem;
+    }
+    .card-body {
+        padding: 20px;
+    }
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .filter-group {
+        width: 100%;
+    }
+    .btn-filter, .btn-reset {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .data-table thead th,
+    .data-table tbody td {
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-card, .list-card {
+        border-radius: 24px;
+    }
+    .card-body {
+        padding: 16px;
+    }
+    .no-data {
+        padding: 30px 16px;
+        font-size: 0.9rem;
+    }
+}

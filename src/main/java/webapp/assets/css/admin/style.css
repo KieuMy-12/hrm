@@ -1,0 +1,143 @@
+/* ====== SIDEBAR ====== */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #4e73df, #224abe);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    overflow: hidden; /* ẩn thanh cuộn mặc định */
+}
+
+/* Khi hover vào sidebar, cho phép scroll */
+.sidebar:hover {
+    overflow-y: auto;
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgba(255,255,255,0.4) transparent; /* Firefox */
+}
+
+/* Custom scrollbar cho Chrome, Edge, Safari */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px; /* giảm khoảng cách so với menu */
+}
+
+.logo-box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* hình tròn hoàn toàn */
+    border: 3px solid #fff;
+    display: block;
+    margin: 0 auto 10px auto; /* khoảng cách nhỏ hơn */
+}
+
+.sidebar-title {
+    font-size: 24px; /* chữ to hơn */
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+/* Sidebar Menu */
+.menu {
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+}
+
+.menu li {
+    margin: 8px 0; /* khoảng cách giữa các item hợp lý */
+}
+
+.menu li a {
+    display: block;
+    padding: 14px 25px; /* padding to hơn */
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 18px; /* chữ menu to hơn */
+    transition: 0.3s;
+    white-space: nowrap;
+    text-decoration: none; /* bỏ gạch chân */
+}
+
+
+.menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Logout Button */
+.menu li.logout a {
+    background-color: #e74a3b;
+    text-align: center;
+    font-weight: bold;
+}
+
+.menu li.logout a:hover {
+    background-color: #c0392b;
+}
+
+/* Sidebar Toggle (for mobile) */
+.sidebar-toggle {
+    display: none;
+    position: absolute;
+    top: 15px;
+    right: -50px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #4e73df;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-260px);
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        transition: margin-left 0.3s ease;
+    }
+}
+
+/* Khi màn hình nhỏ hơn 576px (điện thoại), sidebar full màn hình */
+@media (max-width: 576px) {
+    .sidebar {
+        width: 100%;
+    }
+    .menu li a {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+    .sidebar-title {
+        font-size: 22px;
+    }
+}

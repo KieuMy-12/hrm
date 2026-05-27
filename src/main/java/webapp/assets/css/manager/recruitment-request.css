@@ -1,0 +1,250 @@
+/* ========== PAGE TITLE ========== */
+.page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1e4663;
+    margin-bottom: 28px;
+    border-left: 6px solid #9b59b6;
+    padding-left: 20px;
+}
+
+/* ========== ALERT ========== */
+.alert-success {
+    background: #e8f7ef;
+    border-left: 5px solid #2ecc71;
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    color: #1e6f3f;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.alert-error {
+    background: #fee9e6;
+    border-left: 5px solid #e74c3c;
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    color: #c0392b;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+/* ========== CARD ========== */
+.card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+/* Header có thể click (toggle) */
+.toggle-header {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    padding: 18px 28px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e4663;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.2s;
+}
+
+.toggle-header:hover {
+    background: #f1f5f9;
+}
+
+.toggle-header .arrow {
+    font-size: 0.85rem;
+    transition: transform 0.2s;
+}
+
+/* Phần body của form (ban đầu ẩn) */
+.form-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.3s ease;
+    padding: 0 28px;
+}
+
+.form-body.show {
+    max-height: 800px;
+    padding: 28px;
+    transition: max-height 0.5s ease-in, padding 0.3s ease;
+}
+
+/* Header bình thường (không toggle) */
+.card-header {
+    background: #f8fafc;
+    padding: 18px 28px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e4663;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.card-body {
+    padding: 28px;
+}
+
+/* ========== FORM GROUP ========== */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e4e;
+    font-size: 0.9rem;
+}
+
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    transition: all 0.2s;
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #9b59b6;
+    box-shadow: 0 0 0 3px rgba(155,89,182,0.2);
+}
+
+.btn-submit {
+    background: #9b59b6;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+}
+
+.btn-submit:hover {
+    background: #7d3c98;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(155,89,182,0.3);
+}
+
+/* ========== DATA TABLE ========== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 14px 12px;
+    background: #f8f4fc;
+    color: #4a235a;
+    font-weight: 600;
+    border-bottom: 2px solid #e9d4ff;
+}
+
+.data-table tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #edf2f7;
+    color: #1e2a3a;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: #fcf9fe;
+}
+
+/* ========== STATUS BADGES ========== */
+.status-pending {
+    background: #fef3c7;
+    color: #b45309;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-approved {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* ========== BUTTON CANCEL ========== */
+.btn-cancel {
+    background: none;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.btn-cancel:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.6rem;
+    }
+    .toggle-header, .card-header {
+        padding: 14px 20px;
+        font-size: 1.1rem;
+    }
+    .form-body.show {
+        padding: 20px;
+    }
+    .card-body {
+        padding: 20px;
+    }
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+}

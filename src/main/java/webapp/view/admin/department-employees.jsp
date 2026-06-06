@@ -28,7 +28,7 @@
     <div class="nav-menu">
         <a href="${pageContext.request.contextPath}/admin/dashboard" class="nav-item"><i class="bi bi-house"></i> Dashboard</a>
         <a href="${pageContext.request.contextPath}/admin/users" class="nav-item"><i class="bi bi-people"></i> Quản lý người dùng</a>
-        <a href="${pageContext.request.contextPath}/admin/roles" class="nav-item"><i class="bi bi-shield-lock"></i> Quản lý vai trò</a>
+        <a href="${pageContext.request.contextPath}/admin/roles" class="nav-item"><i class="bi bi-people"></i> Quản lý vai trò</a>
         <a href="${pageContext.request.contextPath}/admin/departments" class="nav-item active"><i class="bi bi-building"></i> Quản lý phòng ban</a>
         <a href="${pageContext.request.contextPath}/admin/positions" class="nav-item"><i class="bi bi-briefcase"></i> Quản lý chức vụ</a>
     </div>

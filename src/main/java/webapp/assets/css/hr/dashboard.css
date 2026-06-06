@@ -1,82 +1,221 @@
-/* ========== PAGE TITLE ========== */
+/* ========== HR DASHBOARD.CSS ========== */
+
+/* Tiêu đề trang */
 .page-title {
-    font-size: 2rem;
-    font-weight: 600;
-    color: #1e4663;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e2a3a;
     margin-bottom: 28px;
-    border-left: 6px solid #3498db;
-    padding-left: 20px;
+    position: relative;
+    padding-left: 16px;
+}
+.page-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 28px;
+    background: #2c7da0;
+    border-radius: 3px;
 }
 
-/* ========== STATS GRID ========== */
+/* ========== THỐNG KÊ NHANH ========== */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
 }
 
 .stat-card {
-    background: white;
-    border-radius: 24px;
-    padding: 22px 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
-    text-align: center;
-    border-top: 5px solid #3498db;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+    border-left: 5px solid transparent;
 }
+
+/* Màu viền trái riêng cho từng card */
+.stat-card:nth-child(1) { border-left-color: #3498db; }  /* Nhân viên */
+.stat-card:nth-child(2) { border-left-color: #e67e22; }  /* Tin tuyển dụng */
+.stat-card:nth-child(3) { border-left-color: #27ae60; }  /* Đào tạo */
 
 .stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
 }
 
-.stat-card h4 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #6c7e8c;
+.stat-link {
+    display: block;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.stat-link i {
+    font-size: 2rem;
     margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    display: block;
 }
 
-.stat-card .number {
-    font-size: 2.5rem;
+.stat-card:nth-child(1) .stat-link i { color: #3498db; }
+.stat-card:nth-child(2) .stat-link i { color: #e67e22; }
+.stat-card:nth-child(3) .stat-link i { color: #27ae60; }
+
+.stat-link h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #576574;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+.stat-link .number {
+    font-size: 2.2rem;
     font-weight: 700;
     color: #1e2a3a;
 }
 
-/* ========== RESPONSIVE ========== */
-@media (max-width: 1100px) {
-    .stats-grid {
-        gap: 18px;
-    }
-    .stat-card .number {
-        font-size: 2rem;
-    }
+/* ========== DANH SÁCH GẦN ĐÂY ========== */
+.recent-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
 }
 
-@media (max-width: 900px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
+.recent-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e9edf2;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #1e2a3a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-body {
+    padding: 8px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.recent-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+}
+
+.recent-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f0f3f7;
+    transition: background 0.15s;
+}
+
+.recent-list li:last-child {
+    border-bottom: none;
+}
+
+.recent-list li:hover {
+    background: #f8fbff;
+}
+
+.recent-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.recent-list a i {
+    font-size: 1.1rem;
+    color: #2c7da0;
+}
+
+.recent-list .date {
+    color: #7f8c9b;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.empty-message {
+    padding: 32px 20px;
+    text-align: center;
+    color: #95a5a6;
+    font-style: italic;
+    flex: 1;
+}
+
+.view-all {
+    margin-top: auto;
+    padding: 12px 20px;
+    text-align: right;
+    border-top: 1px solid #e9edf2;
+    background: #fafbfc;
+}
+
+.view-all a {
+    color: #2c7da0;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.view-all a:hover {
+    text-decoration: underline;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .recent-section {
+        grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 768px) {
-    .page-title {
-        font-size: 1.6rem;
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
     }
-    .stat-card {
-        padding: 16px;
-    }
-    .stat-card .number {
-        font-size: 1.8rem;
+    .recent-section {
+        grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 480px) {
     .stats-grid {
         grid-template-columns: 1fr;
+    }
+    .page-title {
+        font-size: 1.5rem;
+    }
+    .stat-link {
+        padding: 20px;
+    }
+    .recent-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
     }
 }

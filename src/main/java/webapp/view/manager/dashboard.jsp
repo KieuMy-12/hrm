@@ -40,9 +40,6 @@
             <a href="${pageContext.request.contextPath}/manager/recruitment-request" class="nav-item">
                 <i class="bi bi-megaphone"></i> Đề xuất tuyển dụng
             </a>
-            <a href="${pageContext.request.contextPath}/manager/salary-increase" class="nav-item">
-                <i class="bi bi-cash-coin"></i> Đề xuất tăng lương
-            </a>
             <a href="${pageContext.request.contextPath}/manager/team-report" class="nav-item">
                 <i class="bi bi-graph-up-arrow"></i> Báo cáo nhóm
             </a>

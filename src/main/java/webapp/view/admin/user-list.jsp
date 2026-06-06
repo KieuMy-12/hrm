@@ -23,12 +23,12 @@
 <div class="sidebar">
     <div class="sidebar-header">
         <h3>HRM System</h3>
-        <p>Admin Portal</p>
+        <p></p>
     </div>
     <div class="nav-menu">
         <a href="${pageContext.request.contextPath}/admin/dashboard" class="nav-item"><i class="bi bi-house"></i> Dashboard</a>
         <a href="${pageContext.request.contextPath}/admin/users" class="nav-item active"><i class="bi bi-people"></i> Quản lý người dùng</a>
-        <a href="${pageContext.request.contextPath}/admin/roles" class="nav-item"><i class="bi bi-shield-lock"></i> Quản lý vai trò</a>
+        <a href="${pageContext.request.contextPath}/admin/roles" class="nav-item"><i class="bi bi-people"></i> Quản lý vai trò</a>
         <a href="${pageContext.request.contextPath}/admin/departments" class="nav-item"><i class="bi bi-building"></i> Quản lý phòng ban</a>
         <a href="${pageContext.request.contextPath}/admin/positions" class="nav-item"><i class="bi bi-briefcase"></i> Quản lý chức vụ</a>
     </div>
@@ -127,7 +127,6 @@
                                 <a href="?action=toggleStatus&id=${user.userId}" class="btn-toggle" onclick="return confirm('${user.active ? 'Khóa' : 'Mở khóa'} người dùng này?')">
                                     <i class="bi ${user.active ? 'bi-lock' : 'bi-unlock'}"></i> ${user.active ? 'Khóa' : 'Mở khóa'}
                                 </a>
-                                <a href="?action=delete&id=${user.userId}" class="btn-delete" onclick="return confirm('Xóa người dùng này?')"><i class="bi bi-trash"></i> Xóa</a>
                                 <c:if test="${not empty employeeId}">
                                     <a href="${pageContext.request.contextPath}/admin/users?action=salary&userId=${user.userId}" class="btn-salary"><i class="bi bi-cash-stack"></i> Lương</a>
                                 </c:if>

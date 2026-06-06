@@ -206,6 +206,63 @@
     color: #1f6f9b;
     text-decoration: none;
 }
+/* ========== PAGINATION ========== */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #e9edf2;
+}
+
+.pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 20px;                /* bo tròn hoàn toàn */
+    background: #fff;
+    color: #2c7da0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid #dce3ea;
+    transition: all 0.2s ease;
+}
+
+.pagination a:hover:not(.active) {
+    background: #eaf1f7;
+    border-color: #b0cfe0;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+.pagination a.active {
+    background: #2c7da0;
+    color: #fff;
+    border-color: #2c7da0;
+    box-shadow: 0 4px 10px rgba(44,125,160,0.3);
+    pointer-events: none;               /* không bấm lại chính nó */
+}
+
+/* Mũi tên trước/sau */
+.pagination a:first-child,
+.pagination a:last-child {
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .pagination a {
+        min-width: 36px;
+        height: 36px;
+        font-size: 0.8rem;
+    }
+}
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 992px) {

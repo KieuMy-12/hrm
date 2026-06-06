@@ -23,12 +23,12 @@
 <div class="sidebar">
     <div class="sidebar-header">
         <h3>HRM System</h3>
-        <p>Admin Portal</p>
+        <p></p>
     </div>
     <div class="nav-menu">
         <a href="${pageContext.request.contextPath}/admin/dashboard" class="nav-item"><i class="bi bi-house"></i> Dashboard</a>
         <a href="${pageContext.request.contextPath}/admin/users" class="nav-item"><i class="bi bi-people"></i> Quản lý người dùng</a>
-        <a href="${pageContext.request.contextPath}/admin/roles" class="nav-item active"><i class="bi bi-shield-lock"></i> Quản lý vai trò</a>
+        <a href="${pageContext.request.contextPath}/admin/roles active" class="nav-item active"><i class="bi bi-people"></i> Quản lý vai trò</a>
         <a href="${pageContext.request.contextPath}/admin/departments" class="nav-item"><i class="bi bi-building"></i> Quản lý phòng ban</a>
         <a href="${pageContext.request.contextPath}/admin/positions" class="nav-item"><i class="bi bi-briefcase"></i> Quản lý chức vụ</a>
     </div>
@@ -91,7 +91,6 @@
                         </td>
                         <td class="action-links">
                             <a href="${pageContext.request.contextPath}/admin/roles?action=edit&id=${role.roleId}" class="btn-edit"><i class="bi bi-pencil"></i> Sửa</a>
-                            <a href="${pageContext.request.contextPath}/admin/roles?action=permissions&id=${role.roleId}" class="btn-permission"><i class="bi bi-shield-shaded"></i> Phân quyền</a>
                             <a href="${pageContext.request.contextPath}/admin/roles?action=delete&id=${role.roleId}" class="btn-delete" onclick="return confirm('Xóa vai trò này?')"><i class="bi bi-trash"></i> Xóa</a>
                         </td>
                     </tr>

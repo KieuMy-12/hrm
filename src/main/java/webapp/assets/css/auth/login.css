@@ -1,0 +1,244 @@
+/* ========== LOGIN.CSS ========== */
+:root {
+  --primary-dark: #0b2b3b;
+  --primary: #1a4a5f;
+  --accent: #2c7da0;
+  --error-bg: #ffeaea;
+  --error-text: #c0392b;
+  --text-color: #2c3e50;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+}
+
+/* ========== CONTAINER ========== */
+.login-container {
+  background: var(--white);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-container h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+
+/* ========== ERROR MESSAGE ========== */
+.error-message {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+/* ========== FORM ========== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background-color: #fdfdfd;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #95a5a6;
+}
+
+/* ========== BUTTON ========== */
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+  box-shadow: 0 4px 12px rgba(44, 125, 160, 0.3);
+  margin-top: 8px;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #358cb5, #206584);
+  transform: translateY(-1px);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+/* ========== FORGOT PASSWORD ========== */
+.forgot-password {
+  margin-top: 16px;
+}
+
+.forgot-password a {
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.forgot-password a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* ========== INFO ========== */
+.info {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e9edf2;
+  font-size: 0.85rem;
+  color: #7f8c9b;
+}
+
+/* ========== MODAL ========== */
+.modal {
+  display: none; /* Ẩn mặc định, hiển thị bằng JS */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+.modal-content p {
+  font-size: 0.9rem;
+  color: #576574;
+  margin-bottom: 16px;
+}
+
+.modal-content input[type="email"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #dce3ea;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.modal-content input[type="email"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.modal-content button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-content button:first-of-type {
+  background: var(--accent);
+  color: var(--white);
+  margin-right: 8px;
+}
+
+.modal-content button:first-of-type:hover {
+  background: #247a9e;
+}
+
+.modal-content .btn-cancel {
+  background: #ecf0f1;
+  color: #2c3e50;
+}
+
+.modal-content .btn-cancel:hover {
+  background: #dce3ea;
+}
+
+#resetMessage {
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 28px 20px;
+    margin: 16px;
+  }
+
+  .login-container h2 {
+    font-size: 1.5rem;
+  }
+}

@@ -46,7 +46,7 @@ public class HRDashboardServlet extends HttpServlet {
         try {
             // 1. Thống kê số lượng
             int totalEmployees = empDAO.countAllActive();
-            int approvedLeaves = leaveDAO.countAllByStatus("approved");      // đã duyệt
+            int pendingLeaves = leaveDAO.countAllByStatus("pending");
             int openRecruitments = recruitDAO.countByStatus("open");
             int ongoingTrainings = trainingDAO.countByStatus("ongoing");
 
@@ -54,7 +54,7 @@ public class HRDashboardServlet extends HttpServlet {
             List<Employee> recentEmployees = empDAO.findRecent(5);
 
             // 3. Danh sách 5 đơn nghỉ đã duyệt gần đây (kèm tên nhân viên, loại nghỉ)
-            List<Map<String, Object>> recentApprovedLeaves = leaveDAO.findRecentApprovedWithDetails(5);
+            List<Map<String, Object>> recentPendingLeaves = leaveDAO.findRecentPendingWithDetails(5);
 
             // 4. Danh sách 5 tin tuyển dụng mới nhất
             List<model.RecruitmentPost> recentRecruitmentPosts = recruitDAO.findRecent(5);
@@ -63,11 +63,11 @@ public class HRDashboardServlet extends HttpServlet {
             List<model.TrainingCourse> upcomingTrainings = trainingDAO.findUpcoming(5);
 
             req.setAttribute("totalEmployees", totalEmployees);
-            req.setAttribute("approvedLeaves", approvedLeaves);
+            req.setAttribute("pendingLeaves", pendingLeaves);
             req.setAttribute("openRecruitments", openRecruitments);
             req.setAttribute("ongoingTrainings", ongoingTrainings);
             req.setAttribute("recentEmployees", recentEmployees);
-            req.setAttribute("recentApprovedLeaves", recentApprovedLeaves);
+            req.setAttribute("recentPendingLeaves", recentPendingLeaves);
             req.setAttribute("recentRecruitmentPosts", recentRecruitmentPosts);
             req.setAttribute("upcomingTrainings", upcomingTrainings);
 

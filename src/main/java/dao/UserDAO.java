@@ -541,4 +541,16 @@ public class UserDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return list;
     }
+    public boolean updatePassword(int userId, String newHashedPassword) throws Exception {
+        String sql = "UPDATE Users SET password_hash = ? WHERE user_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, newHashedPassword);
+            ps.setInt(2, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

@@ -16,6 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -49,7 +50,7 @@ public class PositionManagementServlet extends HttpServlet {
 
         String action = req.getParameter("action");
         try {
-            // Action xem danh sách nhân viên theo chức vụ (kèm lương)
+            // Action xem danh sách nhân viên theo chức vụ
             if ("employees".equals(action)) {
                 int posId = Integer.parseInt(req.getParameter("id"));
                 Position position = positionDAO.findById(posId);
@@ -95,10 +96,32 @@ public class PositionManagementServlet extends HttpServlet {
                 return;
             }
 
-            // Action xóa
             if ("delete".equals(action)) {
-                int id = Integer.parseInt(req.getParameter("id"));
-                if (positionDAO.delete(id)) {
+                int posId = Integer.parseInt(req.getParameter("id"));
+
+                // Kiểm tra chức vụ có tồn tại không
+                Position position = positionDAO.findById(posId);
+                if (position == null) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=not_found");
+                    return;
+                }
+
+                // 1. Kiểm tra nhân viên thuộc chức vụ
+                int employeeCount = employeeDAO.countByPosition(posId);
+                if (employeeCount > 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=has_employees");
+                    return;
+                }
+
+                // 2. Kiểm tra yêu cầu tuyển dụng tham chiếu
+                if (positionDAO.isReferencedByRecruitmentRequests(posId)) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=referenced_by_recruitment");
+                    return;
+                }
+
+                // 3. Thực hiện xóa
+                boolean deleted = positionDAO.delete(posId);
+                if (deleted) {
                     resp.sendRedirect(req.getContextPath() + "/admin/positions?success=deleted");
                 } else {
                     resp.sendRedirect(req.getContextPath() + "/admin/positions?error=delete_failed");
@@ -106,7 +129,7 @@ public class PositionManagementServlet extends HttpServlet {
                 return;
             }
 
-            // Mặc định: danh sách chức vụ (tìm kiếm, phân trang) kèm số lượng nhân viên
+            // Mặc định: danh sách chức vụ (tìm kiếm, phân trang)
             String keyword = req.getParameter("keyword");
             int page = 1;
             try {
@@ -119,7 +142,7 @@ public class PositionManagementServlet extends HttpServlet {
             int totalRecords = positionDAO.countSearch(keyword);
             int totalPages = (int) Math.ceil((double) totalRecords / pageSize);
 
-            // Tính số lượng nhân viên cho mỗi chức vụ
+            // Tính số nhân viên cho mỗi chức vụ
             Map<Integer, Integer> employeeCountMap = new HashMap<>();
             for (Position pos : positionList) {
                 int count = employeeDAO.countByPosition(pos.getPosId());
@@ -145,12 +168,16 @@ public class PositionManagementServlet extends HttpServlet {
 
         String action = req.getParameter("action");
         try {
-            String posName = req.getParameter("posName");
-
+            // Xử lý thêm mới
             if ("create".equals(action)) {
+                String posName = req.getParameter("posName");
+                if (posName == null || posName.trim().isEmpty()) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=invalid_name");
+                    return;
+                }
                 Position position = new Position();
-                position.setPosName(posName);
-                position.setBaseSalary(BigDecimal.ZERO); // giá trị mặc định, không dùng
+                position.setPosName(posName.trim());
+                position.setBaseSalary(BigDecimal.ZERO);
                 if (positionDAO.insert(position)) {
                     resp.sendRedirect(req.getContextPath() + "/admin/positions?success=created");
                 } else {
@@ -159,12 +186,21 @@ public class PositionManagementServlet extends HttpServlet {
                 return;
             }
 
+            // Xử lý cập nhật (sửa lỗi ghi đè base_salary)
             if ("update".equals(action)) {
+                String posName = req.getParameter("posName");
+                if (posName == null || posName.trim().isEmpty()) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=invalid_name");
+                    return;
+                }
                 int posId = Integer.parseInt(req.getParameter("posId"));
-                Position position = new Position();
-                position.setPosId(posId);
-                position.setPosName(posName);
-                position.setBaseSalary(BigDecimal.ZERO);
+                Position position = positionDAO.findById(posId);
+                if (position == null) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=not_found");
+                    return;
+                }
+                // Chỉ cập nhật tên, giữ nguyên base_salary
+                position.setPosName(posName.trim());
                 if (positionDAO.update(position)) {
                     resp.sendRedirect(req.getContextPath() + "/admin/positions?success=updated");
                 } else {
@@ -172,6 +208,32 @@ public class PositionManagementServlet extends HttpServlet {
                 }
                 return;
             }
+
+            // ✅ Xử lý xóa bằng POST (an toàn, có kiểm tra ràng buộc)
+            if ("delete".equals(action)) {
+                int posId = Integer.parseInt(req.getParameter("id"));
+                Position position = positionDAO.findById(posId);
+                if (position == null) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=not_found");
+                    return;
+                }
+                // Kiểm tra xem có nhân viên nào đang giữ chức vụ này không
+                int employeeCount = employeeDAO.countByPosition(posId);
+                if (employeeCount > 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=has_employees");
+                    return;
+                }
+                boolean deleted = positionDAO.delete(posId);
+                if (deleted) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?success=deleted");
+                } else {
+                    resp.sendRedirect(req.getContextPath() + "/admin/positions?error=delete_failed");
+                }
+                return;
+            }
+
+            // Không có action hợp lệ
+            resp.sendRedirect(req.getContextPath() + "/admin/positions");
         } catch (Exception e) {
             e.printStackTrace();
             resp.sendRedirect(req.getContextPath() + "/admin/positions?error=system");

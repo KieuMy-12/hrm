@@ -18,7 +18,7 @@
 </head>
 <body>
 <div class="sidebar">
-    <div class="sidebar-header"><h3>HRM System</h3><p>Employee Portal</p></div>
+    <div class="sidebar-header"><h3>HRM System</h3><p></p></div>
     <div class="nav-menu">
         <a href="${pageContext.request.contextPath}/employee/dashboard" class="nav-item"><i class="bi bi-house"></i>Dashboard</a>
         <a href="${pageContext.request.contextPath}/employee/profile" class="nav-item"><i class="bi bi-person"></i>Thông tin cá nhân</a>

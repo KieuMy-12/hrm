@@ -23,7 +23,7 @@
 <div class="sidebar">
     <div class="sidebar-header">
         <h3>HRM System</h3>
-        <p>Manager Portal</p>
+        <p></p>
     </div>
     <div class="nav-menu">
         <a href="${pageContext.request.contextPath}/manager/dashboard" class="nav-item"><i class="bi bi-house"></i> Dashboard</a>

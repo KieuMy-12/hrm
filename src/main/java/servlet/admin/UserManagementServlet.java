@@ -2,7 +2,6 @@ package servlet.admin;
 
 import dao.*;
 import model.*;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -26,6 +25,37 @@ public class UserManagementServlet extends HttpServlet {
     private PositionDAO posDAO = new PositionDAO();
     private PayrollDAO payrollDAO = new PayrollDAO();
     private static final int PAGE_SIZE = 10;
+
+    // ========== CÁC HÀM HỖ TRỢ AN TOÀN ==========
+    private int getIntParam(HttpServletRequest req, String name, int defaultValue) {
+        String val = req.getParameter(name);
+        if (val == null || val.trim().isEmpty()) return defaultValue;
+        try {
+            return Integer.parseInt(val);
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    private Integer getIntegerParam(HttpServletRequest req, String name) {
+        String val = req.getParameter(name);
+        if (val == null || val.trim().isEmpty()) return null;
+        try {
+            return Integer.parseInt(val);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private BigDecimal getBigDecimalParam(HttpServletRequest req, String name) {
+        String val = req.getParameter(name);
+        if (val == null || val.trim().isEmpty()) return null;
+        try {
+            return new BigDecimal(val);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
 
     private boolean checkLogin(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         HttpSession session = req.getSession(false);
@@ -56,14 +86,18 @@ public class UserManagementServlet extends HttpServlet {
                 req.getRequestDispatcher("/view/admin/user-form.jsp").forward(req, resp);
                 return;
             } else if ("edit".equals(action)) {
-                int userId = Integer.parseInt(req.getParameter("id"));
+                int userId = getIntParam(req, "id", 0);
+                if (userId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
                 User user = userDAO.findById(userId);
                 Employee emp = empDAO.findByUserId(userId);
                 BigDecimal currentSalary = null;
                 if (emp != null) {
                     List<Payroll> payrolls = payrollDAO.findByEmployee(emp.getEmpId());
                     if (!payrolls.isEmpty()) {
-                        currentSalary = payrolls.get(0).getBaseSalary(); // bản ghi mới nhất
+                        currentSalary = payrolls.get(0).getBaseSalary();
                     }
                 }
                 req.setAttribute("user", user);
@@ -76,7 +110,11 @@ public class UserManagementServlet extends HttpServlet {
                 req.getRequestDispatcher("/view/admin/user-form.jsp").forward(req, resp);
                 return;
             } else if ("delete".equals(action)) {
-                int userId = Integer.parseInt(req.getParameter("id"));
+                int userId = getIntParam(req, "id", 0);
+                if (userId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
                 if (userDAO.deleteUser(userId)) {
                     resp.sendRedirect(req.getContextPath() + "/admin/users?success=deleted");
                 } else {
@@ -84,7 +122,11 @@ public class UserManagementServlet extends HttpServlet {
                 }
                 return;
             } else if ("toggleStatus".equals(action)) {
-                int userId = Integer.parseInt(req.getParameter("id"));
+                int userId = getIntParam(req, "id", 0);
+                if (userId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
                 User user = userDAO.findById(userId);
                 if (user != null) {
                     user.setActive(!user.isActive());
@@ -98,14 +140,22 @@ public class UserManagementServlet extends HttpServlet {
                 }
                 return;
             } else if ("roles".equals(action)) {
-                int userId = Integer.parseInt(req.getParameter("userId"));
+                int userId = getIntParam(req, "userId", 0);
+                if (userId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
                 User user = userDAO.findById(userId);
                 req.setAttribute("user", user);
                 req.setAttribute("roles", roleDAO.findAll());
                 req.getRequestDispatcher("/view/admin/user-roles.jsp").forward(req, resp);
                 return;
             } else if ("salary".equals(action)) {
-                int userId = Integer.parseInt(req.getParameter("userId"));
+                int userId = getIntParam(req, "userId", 0);
+                if (userId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
                 User user = userDAO.findById(userId);
                 Employee emp = empDAO.findByUserId(userId);
                 if (emp == null) {
@@ -119,7 +169,11 @@ public class UserManagementServlet extends HttpServlet {
                 req.getRequestDispatcher("/view/employee/salary.jsp").forward(req, resp);
                 return;
             } else if ("editSalary".equals(action)) {
-                int payrollId = Integer.parseInt(req.getParameter("payrollId"));
+                int payrollId = getIntParam(req, "payrollId", 0);
+                if (payrollId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
                 Payroll payroll = payrollDAO.findById(payrollId);
                 if (payroll == null) {
                     resp.sendRedirect(req.getContextPath() + "/admin/users?error=payroll_not_found");
@@ -134,22 +188,23 @@ public class UserManagementServlet extends HttpServlet {
                 return;
             }
 
-            // Mặc định: danh sách user (tìm kiếm, lọc, phân trang)
+            // --- Mặc định: danh sách người dùng (tìm kiếm, lọc, phân trang) ---
             String keyword = req.getParameter("keyword");
             String isActiveStr = req.getParameter("isActive");
-            Boolean isActive = (isActiveStr != null && !isActiveStr.isEmpty()) ? Boolean.parseBoolean(isActiveStr) : null;
-            String roleIdStr = req.getParameter("roleId");
-            Integer roleId = (roleIdStr != null && !roleIdStr.isEmpty()) ? Integer.parseInt(roleIdStr) : null;
+            Boolean isActive = null;
+            if (isActiveStr != null && !isActiveStr.isEmpty()) {
+                isActive = Boolean.parseBoolean(isActiveStr);
+            }
+            Integer roleId = getIntegerParam(req, "roleId"); // an toàn, trả về null nếu không hợp lệ
 
-            int page = 1;
-            try { page = Integer.parseInt(req.getParameter("page")); } catch (Exception e) {}
+            int page = getIntParam(req, "page", 1);
             int offset = (page - 1) * PAGE_SIZE;
 
             List<User> users = userDAO.searchWithPagination(keyword, isActive, roleId, offset, PAGE_SIZE);
             int totalRecords = userDAO.countUsers(keyword, isActive, roleId);
             int totalPages = (int) Math.ceil((double) totalRecords / PAGE_SIZE);
             List<Role> allRoles = roleDAO.findAll();
-            List<Employee> allEmployees = empDAO.findAll(); // để map userId -> empId
+            List<Employee> allEmployees = empDAO.findAll();
 
             req.setAttribute("users", users);
             req.setAttribute("employees", allEmployees);
@@ -175,7 +230,7 @@ public class UserManagementServlet extends HttpServlet {
         try {
             if ("create".equals(action) || "update".equals(action)) {
                 boolean isUpdate = "update".equals(action);
-                int userId = isUpdate ? Integer.parseInt(req.getParameter("userId")) : 0;
+                int userId = isUpdate ? getIntParam(req, "userId", 0) : 0;
 
                 String username = req.getParameter("username");
                 String password = req.getParameter("password");
@@ -194,17 +249,15 @@ public class UserManagementServlet extends HttpServlet {
                 Integer managerId = parseIntOrNull(req.getParameter("managerId"));
                 String empStatus = req.getParameter("empStatus");
 
-                // Lấy lương cơ bản từ form (nếu có)
-                BigDecimal baseSalary = null;
-                String baseSalaryStr = req.getParameter("baseSalary");
-                if (baseSalaryStr != null && !baseSalaryStr.trim().isEmpty()) {
-                    baseSalary = new BigDecimal(baseSalaryStr);
-                }
+                BigDecimal baseSalary = getBigDecimalParam(req, "baseSalary");
 
                 String[] roleIdsParam = req.getParameterValues("roleIds");
                 List<Integer> roleIds = new ArrayList<>();
                 if (roleIdsParam != null) {
-                    for (String id : roleIdsParam) roleIds.add(Integer.parseInt(id));
+                    for (String id : roleIdsParam) {
+                        Integer roleId = parseIntOrNull(id);
+                        if (roleId != null) roleIds.add(roleId);
+                    }
                 }
 
                 User user;
@@ -266,18 +319,16 @@ public class UserManagementServlet extends HttpServlet {
                 // Cập nhật roles
                 userDAO.updateUserRoles(userId, roleIds);
 
-                // Xử lý lương: tạo mới hoặc cập nhật bảng lương gần nhất
+                // Xử lý lương
                 if (baseSalary != null && baseSalary.compareTo(BigDecimal.ZERO) > 0 && emp.getEmpId() > 0) {
                     List<Payroll> existingPayrolls = payrollDAO.findByEmployee(emp.getEmpId());
                     if (!existingPayrolls.isEmpty()) {
-                        // Cập nhật bản ghi mới nhất
                         Payroll latest = existingPayrolls.get(0);
                         if (latest.getBaseSalary().compareTo(baseSalary) != 0) {
                             latest.setBaseSalary(baseSalary);
                             payrollDAO.update(latest);
                         }
                     } else {
-                        // Tạo mới payroll cho tháng hiện tại
                         int startMonth = LocalDate.now().getMonthValue();
                         int startYear = LocalDate.now().getYear();
                         Payroll payroll = new Payroll();
@@ -299,11 +350,18 @@ public class UserManagementServlet extends HttpServlet {
                 resp.sendRedirect(req.getContextPath() + "/admin/users?success=save");
 
             } else if ("updateRoles".equals(action)) {
-                int userId = Integer.parseInt(req.getParameter("userId"));
+                int userId = getIntParam(req, "userId", 0);
+                if (userId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
                 String[] roleIdsParam = req.getParameterValues("roleIds");
                 List<Integer> roleIds = new ArrayList<>();
                 if (roleIdsParam != null) {
-                    for (String id : roleIdsParam) roleIds.add(Integer.parseInt(id));
+                    for (String id : roleIdsParam) {
+                        Integer roleId = parseIntOrNull(id);
+                        if (roleId != null) roleIds.add(roleId);
+                    }
                 }
                 if (userDAO.updateUserRoles(userId, roleIds)) {
                     resp.sendRedirect(req.getContextPath() + "/admin/users?success=roles_updated");
@@ -312,13 +370,23 @@ public class UserManagementServlet extends HttpServlet {
                 }
 
             } else if ("updateSalary".equals(action)) {
-                int payrollId = Integer.parseInt(req.getParameter("payrollId"));
-                BigDecimal baseSalary = new BigDecimal(req.getParameter("baseSalary"));
-                BigDecimal overtimePay = new BigDecimal(req.getParameter("overtimePay"));
-                BigDecimal allowance = new BigDecimal(req.getParameter("allowance"));
-                BigDecimal bonus = new BigDecimal(req.getParameter("bonus"));
-                BigDecimal deduction = new BigDecimal(req.getParameter("deduction"));
+                int payrollId = getIntParam(req, "payrollId", 0);
+                if (payrollId == 0) {
+                    resp.sendRedirect(req.getContextPath() + "/admin/users?error=invalid_id");
+                    return;
+                }
+                BigDecimal baseSalary = getBigDecimalParam(req, "baseSalary");
+                BigDecimal overtimePay = getBigDecimalParam(req, "overtimePay");
+                BigDecimal allowance = getBigDecimalParam(req, "allowance");
+                BigDecimal bonus = getBigDecimalParam(req, "bonus");
+                BigDecimal deduction = getBigDecimalParam(req, "deduction");
                 String status = req.getParameter("status");
+
+                if (baseSalary == null) baseSalary = BigDecimal.ZERO;
+                if (overtimePay == null) overtimePay = BigDecimal.ZERO;
+                if (allowance == null) allowance = BigDecimal.ZERO;
+                if (bonus == null) bonus = BigDecimal.ZERO;
+                if (deduction == null) deduction = BigDecimal.ZERO;
 
                 Payroll payroll = payrollDAO.findById(payrollId);
                 if (payroll != null) {
@@ -344,6 +412,7 @@ public class UserManagementServlet extends HttpServlet {
         }
     }
 
+    // ========== CÁC HÀM TIỆN ÍCH (giữ nguyên) ==========
     private Date parseDate(String dateStr) {
         if (dateStr == null || dateStr.isEmpty()) return null;
         try {

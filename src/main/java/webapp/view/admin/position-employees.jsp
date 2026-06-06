@@ -23,12 +23,12 @@
 <div class="sidebar">
     <div class="sidebar-header">
         <h3>HRM System</h3>
-        <p>Admin Portal</p>
+        <p></p>
     </div>
     <div class="nav-menu">
         <a href="${pageContext.request.contextPath}/admin/dashboard" class="nav-item"><i class="bi bi-house"></i> Dashboard</a>
         <a href="${pageContext.request.contextPath}/admin/users" class="nav-item"><i class="bi bi-people"></i> Quản lý người dùng</a>
-        <a href="${pageContext.request.contextPath}/admin/roles" class="nav-item"><i class="bi bi-shield-lock"></i> Quản lý vai trò</a>
+        <a href="${pageContext.request.contextPath}/admin/roles" class="nav-item"><i class="bi bi-people"></i> Quản lý vai trò</a>
         <a href="${pageContext.request.contextPath}/admin/departments" class="nav-item"><i class="bi bi-building"></i> Quản lý phòng ban</a>
         <a href="${pageContext.request.contextPath}/admin/positions" class="nav-item active"><i class="bi bi-briefcase"></i> Quản lý chức vụ</a>
     </div>
@@ -55,7 +55,6 @@
                         <th>Ngày vào làm</th>
                         <th>Trạng thái</th>
                         <th>Lương hiện tại (VNĐ)</th>
-                        <th>Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -80,9 +79,7 @@
                                     <c:otherwise><span class="text-muted">Chưa có</span></c:otherwise>
                                 </c:choose>
                             </td>
-                            <td>
-                                <a href="${pageContext.request.contextPath}/admin/users?action=edit&id=${emp.userId}" class="btn-edit"><i class="bi bi-pencil"></i> Sửa</a>
-                            </td>
+
                         </tr>
                     </c:forEach>
                 </tbody>

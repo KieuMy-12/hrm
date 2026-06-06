@@ -1,0 +1,170 @@
+/* ========== ADMIN POSITION-EMPLOYEES.CSS ========== */
+
+/* Nút Quay lại */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    color: #2c7da0;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.btn-back i {
+    font-size: 1rem;
+}
+
+.btn-back:hover {
+    color: #1b5a70;
+    text-decoration: underline;
+}
+
+/* Tiêu đề trang */
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color, #1e2a3a);
+    margin-bottom: 28px;
+    position: relative;
+    padding-left: 16px;
+}
+
+.page-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 28px;
+    background: #2c7da0;
+    border-radius: 3px;
+}
+
+/* Alert */
+.alert {
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-info {
+    background-color: #e8f4fd;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Bảng dữ liệu */
+.data-table {
+    width: 100%;
+    background: #fff;
+    border-radius: var(--radius, 12px);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,0.08));
+    border-collapse: collapse;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid #e9edf2;
+}
+
+.data-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f3f7;
+    color: #34495e;
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+/* Badge trạng thái */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-inactive {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-resigned {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Chữ mờ */
+.text-muted {
+    color: #95a5a6;
+    font-style: italic;
+}
+
+/* Nút sửa */
+.btn-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 14px;
+    border-radius: 6px;
+    background: #ecf0f1;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-edit:hover {
+    background: #dce3ea;
+    color: #000;
+}
+
+.btn-edit i {
+    font-size: 0.9rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .data-table thead,
+    .data-table tbody {
+        display: table;
+        width: 100%;
+    }
+}

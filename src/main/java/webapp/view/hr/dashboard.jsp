@@ -23,7 +23,7 @@
 <div class="sidebar">
     <div class="sidebar-header">
         <h3>HRM System</h3>
-        <p>HR Portal</p>
+        <p></p>
     </div>
     <div class="nav-menu">
         <a href="${pageContext.request.contextPath}/hr/dashboard" class="nav-item active"><i class="bi bi-house"></i> Dashboard</a>
@@ -55,13 +55,7 @@
         <div class="stat-card">
             <a href="${pageContext.request.contextPath}/hr/attendance?status=pending" class="stat-link">
                 <i class="bi bi-calendar-check"></i>
-                <h4>Đơn nghỉ chờ duyệt</h4>
-                <div class="number">${pendingLeaves}</div>
-            </a>
-        </div>
-        <div class="stat-card">
-            <a href="${pageContext.request.contextPath}/hr/recruitment?status=open" class="stat-link">
-                <i class="bi bi-megaphone-fill"></i>
+
                 <h4>Tin tuyển dụng đang mở</h4>
                 <div class="number">${openRecruitments}</div>
             </a>
@@ -102,30 +96,6 @@
             </div>
         </div>
 
-        <!-- Đơn nghỉ phép gần đây (chờ duyệt) -->
-        <div class="recent-card">
-            <div class="card-header">📋 Đơn nghỉ phép chờ duyệt</div>
-            <div class="card-body">
-                <c:choose>
-                    <c:when test="${empty recentLeaveRequests}">
-                        <div class="empty-message">Không có đơn nghỉ chờ duyệt.</div>
-                    </c:when>
-                    <c:otherwise>
-                        <ul class="recent-list">
-                            <c:forEach items="${recentLeaveRequests}" var="lr">
-                                <li>
-                                    <a href="${pageContext.request.contextPath}/hr/attendance?action=edit&id=${lr.leaveId}">
-                                        <i class="bi bi-calendar-day"></i> ${lr.employeeName} - ${lr.leaveTypeName}
-                                    </a>
-                                    <span class="date"><fmt:formatDate value="${lr.startDate}" pattern="dd/MM/yyyy"/></span>
-                                </li>
-                            </c:forEach>
-                        </ul>
-                    </c:otherwise>
-                </c:choose>
-                <div class="view-all"><a href="${pageContext.request.contextPath}/hr/attendance?status=pending">Xem tất cả →</a></div>
-            </div>
-        </div>
 
         <!-- Tin tuyển dụng mới nhất -->
         <div class="recent-card">

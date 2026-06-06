@@ -63,13 +63,24 @@ public class PositionDAO {
     }
 
     public boolean delete(int posId) throws Exception {
+        // Bước 1: Kiểm tra ràng buộc với RecruitmentRequests
+        if (isReferencedByRecruitmentRequests(posId)) {
+            // Không xóa được, trả về false và có thể log
+            System.err.println("Không thể xóa chức vụ " + posId + " vì còn yêu cầu tuyển dụng tham chiếu.");
+            return false;
+        }
+
+        // Bước 2: Thực hiện xóa nếu không có ràng buộc
         String sql = "DELETE FROM Positions WHERE pos_id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, posId);
-            return ps.executeUpdate() > 0;
-        } catch (SQLException e) { e.printStackTrace(); }
-        return false;
+            int affected = ps.executeUpdate();
+            return affected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     private Position map(ResultSet rs) throws SQLException {
@@ -135,5 +146,32 @@ public class PositionDAO {
             }
         } catch (SQLException e) { e.printStackTrace(); }
         return list;
+    }
+    public boolean isReferencedByOtherTables(int posId) throws Exception {
+        String sql = "SELECT COUNT(*) FROM RecruitmentRequests WHERE position_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, posId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next() && rs.getInt(1) > 0) {
+                    return true;
+                }
+            }
+        }
+        // Kiểm tra thêm các bảng khác nếu cần
+        return false;
+    }
+    public boolean isReferencedByRecruitmentRequests(int posId) throws Exception {
+        String sql = "SELECT COUNT(*) FROM RecruitmentRequests WHERE position_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, posId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        }
+        return false;
     }
 }
